@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To Do List</title>
+  <link rel="stylesheet" href="index.css">
+  
+</head>
+<body>
+  <div class="app-container">
+      <header class="app-header">
+        <div class="brand-group">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 11l3 3L22 4" />
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="app-title">TaskFlow</h1>
+            <p class="app-subtitle">Organize your day with clarity and momentum</p>
+          </div>
+        </div>
+      
+        <div class="date-pill" id="currentDateBadge" aria-label="Today's date">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+          <span id="currentDateText">Today</span>
+        </div>
+      </header>
+      <!-- New Task  -->
+      <section class="composer-card" aria-label="Add a new task">
+        <form id="taskForm" class="composer-form" novalidate>
+          <div class="input-wrapper">
+            <span class="input-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+            </span>
+            <input type="text" id="taskInput" class="task-input" placeholder="What do you need to get done today?"
+              aria-label="New task description" autocomplete="off" maxlength="240" />
+          </div>
+          <div class="due-date-field">
+            <label for="dueDateInput">Due date</label>
+            <div class="date-picker" id="datePicker">
+              <input
+                type="text"
+                id="dueDateInput"
+                class="due-date-input"
+                placeholder="Choose a date"
+                readonly
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="datePickerDialog"
+              />
+              <button
+                type="button"
+                class="date-picker-trigger"
+                id="datePickerTrigger"
+                aria-label="Choose due date"
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="datePickerDialog"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8 2v3M16 2v3M3 9h18M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" />
+                </svg>
+              </button>
+              <div class="date-picker-scrim" id="datePickerScrim" hidden></div>
+              <section class="date-picker-dialog" id="datePickerDialog" role="dialog" aria-modal="true" aria-labelledby="datePickerTitle" hidden>
+                <div class="date-picker-mobile-heading">
+                  <h3 id="datePickerTitle">Choose a due date</h3>
+                  <button type="button" id="datePickerClose" class="date-picker-close" aria-label="Close date picker">&times;</button>
+                </div>
+                <div class="calendar-navigation">
+                  <button type="button" id="calendarPrevious" aria-label="Previous month">&lsaquo;</button>
+                  <h3 id="calendarCaption" aria-live="polite"></h3>
+                  <button type="button" id="calendarNext" aria-label="Next month">&rsaquo;</button>
+                </div>
+                <div class="calendar-grid" id="calendarGrid" role="grid" aria-labelledby="calendarCaption"></div>
+                <div class="calendar-shortcuts">
+                  <button type="button" data-date-shortcut="today">Today</button>
+                  <button type="button" data-date-shortcut="tomorrow">Tomorrow</button>
+                  <button type="button" data-date-shortcut="monday">Next Monday</button>
+                </div>
+              </section>
+            </div>
+          </div>
+          <button type="submit" class="btn-add" aria-label="Add Task">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            <span>Add Task</span>
+          </button>
+        </form>
+        <p id="validationFeedback" class="validation-feedback" role="alert" aria-live="polite">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="8" x2="12" y2="12" />
+            <line x1="12" y1="16" x2="12.01" y2="16" />
+          </svg>
+          <span>Please enter a task description before adding.</span>
+        </p>
+      </section>
+
+        <!-- Pending & Completed Task Lists -->
+        <main class="board-grid">
+          <!-- Pending Tasks Column -->
+          <section class="board-column" aria-labelledby="pendingHeading">
+            <div class="column-header">
+              <div class="column-title-wrap">
+                <span class="status-dot status-dot--pending" aria-hidden="true"></span>
+                <h2 id="pendingHeading" class="column-title">Pending Tasks</h2>
+              </div>
+              <span id="pendingCount" class="count-badge count-badge--pending" aria-live="polite">
+                0 pending
+              </span>
+            </div>
+        
+            <ul id="pendingList" class="task-list" aria-label="Pending tasks list"></ul>
+          </section>
+        
+          <!-- Completed Tasks Column -->
+          <section class="board-column" aria-labelledby="completedHeading">
+            <div class="column-header">
+              <div class="column-title-wrap">
+                <span class="status-dot status-dot--completed" aria-hidden="true"></span>
+                <h2 id="completedHeading" class="column-title">Completed Tasks</h2>
+              </div>
+              <span id="completedCount" class="count-badge count-badge--completed" aria-live="polite">
+                0 completed
+              </span>
+            </div>
+        
+            <ul id="completedList" class="task-list" aria-label="Completed tasks list"></ul>
+          </section>
+        </main>
+  </div>
+  <script src="app.js" defer></script>
+</body>
+</html>
